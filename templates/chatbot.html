@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Chatbot</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI';
+    background:#eef5ef;
+}
+
+/* NAVBAR */
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 50px;
+    background:#2e7d32;
+    color:white;
+}
+
+.nav-links a {
+    margin-left:20px;
+    color:white;
+    text-decoration:none;
+}
+
+/* CONTAINER */
+.container {
+    width:60%;
+    margin:40px auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    display:flex;
+    flex-direction:column;
+    height:500px;
+}
+
+/* CHAT WINDOW */
+.chat-window {
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    background:#f9f9f9;
+}
+
+/* MESSAGE */
+.message {
+    margin:10px 0;
+    padding:10px 15px;
+    border-radius:20px;
+    max-width:70%;
+}
+
+.user {
+    background:#2e7d32;
+    color:white;
+    margin-left:auto;
+}
+
+.bot {
+    background:#e0e0e0;
+}
+
+/* INPUT AREA */
+.chat-input {
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+.chat-input input {
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+}
+
+.chat-input button {
+    padding:12px;
+    border:none;
+    cursor:pointer;
+}
+
+.send-btn {
+    background:#2e7d32;
+    color:white;
+}
+
+.mic-btn {
+    background:#ff9800;
+    color:white;
+}
+
+/* LANGUAGE */
+.lang {
+    margin:10px;
+    text-align:right;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>🌾 AgriSmart</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop</a>
+        <a href="/disease">Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="lang">
+    🌐 Language:
+    <select id="lang">
+        <option value="en-IN">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="te-IN">Telugu</option>
+    </select>
+</div>
+
+<div id="chat-window" class="chat-window"></div>
+
+<div class="chat-input">
+    <input type="text" id="user-input" placeholder="Ask something...">
+    <button class="mic-btn" onclick="startMic()">🎤</button>
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+const chatWindow = document.getElementById('chat-window');
+const userInput = document.getElementById('user-input');
+
+/* ADD MESSAGE */
+function appendMessage(who, text) {
+    const msg = document.createElement('div');
+    msg.className = 'message ' + (who === 'user' ? 'user' : 'bot');
+    msg.textContent = text;
+    chatWindow.appendChild(msg);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+/* SIMPLE BOT LOGIC (UNCHANGED) */
+function getBotResponse(text) {
+    const msg = text.toLowerCase();
+
+    if (msg.includes('water') || msg.includes('irrigation')) {
+        return 'Use drip irrigation for better water efficiency.';
+    }
+    if (msg.includes('fertilizer')) {
+        return 'Use balanced NPK fertilizers based on soil testing.';
+    }
+    if (msg.includes('crop')) {
+        return 'Choose crops based on soil type, season, and water availability.';
+    }
+    if (msg.includes('hi')) {
+        return 'Hello! Ask me about farming.';
+    }
+
+    return 'Ask about crops, irrigation, fertilizers, or pests.';
+}
+
+/* SEND MESSAGE */
+function sendMessage() {
+    const query = userInput.value.trim();
+    if (!query) return;
+
+    appendMessage('user', query);
+
+    const response = getBotResponse(query);
+    setTimeout(() => appendMessage('bot', response), 300);
+
+    userInput.value = '';
+}
+
+/* ENTER KEY */
+userInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+});
+
+/* MIC FUNCTION 🎤 */
+function startMic() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Speech recognition not supported in this browser");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = document.getElementById("lang").value;
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        const text = event.results[0][0].transcript;
+        userInput.value = text;
+        sendMessage();
+    };
+}
+
+/* INITIAL MESSAGE */
+appendMessage('bot', 'Hello! Ask me anything about agriculture.');
+</script>
+
+</body>
+</html>

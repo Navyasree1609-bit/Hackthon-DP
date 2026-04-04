@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaf Disease Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef5ef;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 50px;
+            background: #2e7d32;
+            color: white;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #c8e6c9;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* FILE INPUT */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        /* IMAGE PREVIEW */
+        #preview {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* BUTTON */
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #1b5e20;
+        }
+
+        /* RESULT */
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 6px solid #2e7d32;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result h3 {
+            margin-top: 0;
+        }
+
+        .prediction-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🌾 AgriSmart</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop Advisory</a>
+        <a href="/disease">Leaf Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <h1>🍃 Leaf Disease Detection</h1>
+
+    <form action="/predict_disease" method="POST" enctype="multipart/form-data">
+        
+        <label>Upload Leaf Image:</label>
+        <input type="file" id="image" name="image" accept="image/*" required onchange="previewImage()">
+
+        <img id="preview" alt="Preview">
+
+        <input type="submit" value="Detect Disease">
+
+    </form>
+
+    <!-- RESULT -->
+    <div class="result" id="result">
+        <h3>Prediction Result</h3>
+        <p class="prediction-text" id="prediction">
+            {{ prediction if prediction else '' }}
+        </p>
+    </div>
+
+</div>
+
+<script>
+function previewImage() {
+    const file = document.getElementById('image').files[0];
+    const preview = document.getElementById('preview');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+}
+
+// Show result if prediction exists
+document.addEventListener('DOMContentLoaded', function() {
+    const prediction = document.getElementById('prediction').textContent.trim();
+    if (prediction) {
+        document.getElementById('result').style.display = 'block';
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Advisory</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f8f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 50px;
+            background: #1b5e20;
+            color: white;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #a5d6a7;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        /* FORM CARD */
+        .container {
+            width: 70%;
+            margin: -40px auto 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* FORM */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        button {
+            grid-column: span 2;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🌾 AgriSmart</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop Advisory</a>
+        <a href="/disease">Leaf Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Smart Crop Recommendation</h1>
+    <p>Enter soil & climate details to get best crop 🌱</p>
+</div>
+
+<!-- FORM -->
+<div class="container">
+    <div class="card">
+
+        <form action="/recommend" method="POST">
+
+            <div>
+                <label>Nitrogen (N)</label>
+                <input type="number" name="N" required>
+            </div>
+
+            <div>
+                <label>Phosphorus (P)</label>
+                <input type="number" name="P" required>
+            </div>
+
+            <div>
+                <label>Potassium (K)</label>
+                <input type="number" name="K" required>
+            </div>
+
+            <div>
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature" required>
+            </div>
+
+            <div>
+                <label>Humidity (%)</label>
+                <input type="number" name="humidity" required>
+            </div>
+
+            <div>
+                <label>pH Value</label>
+                <input type="number" name="ph" required>
+            </div>
+
+            <div class="full">
+                <label>Rainfall (mm)</label>
+                <input type="number" name="rainfall" required>
+            </div>
+
+            <button type="submit">Get Recommendation</button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

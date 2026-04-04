@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #a8e063, #56ab2f);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 60px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* MAIN CARD */
+        .card {
+            width: 70%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        /* INPUT GRID */
+        .inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            background: rgba(255,255,255,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        /* RESULT */
+        .result-box {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .result-box p {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .crop {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-top: 10px;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: block;
+            text-align: center;
+            background: #1b5e20;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            width: 200px;
+            margin: auto;
+        }
+
+        .btn:hover {
+            background: #0d3b12;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌾 AgriSmart</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop Advisory</a>
+        <a href="/disease">Leaf Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<!-- MAIN CARD -->
+<div class="card">
+
+    <h1>🌾 Crop Recommendation Result</h1>
+
+    <!-- INPUTS -->
+    <div class="inputs">
+
+        <div class="input-box">N: {{ N }}</div>
+        <div class="input-box">P: {{ P }}</div>
+        <div class="input-box">K: {{ K }}</div>
+        <div class="input-box">Temp: {{ temperature }} °C</div>
+        <div class="input-box">Humidity: {{ humidity }} %</div>
+        <div class="input-box">pH: {{ ph }}</div>
+        <div class="input-box" style="grid-column: span 2;">
+            Rainfall: {{ rainfall }} mm
+        </div>
+
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-box">
+        <p>Recommended Crop</p>
+        <div class="crop">🌱 {{ crop }}</div>
+    </div>
+
+    <!-- BUTTON -->
+    <a href="/crop" class="btn">Try Again</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriSmart</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f8f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b5e20;
+            padding: 15px 50px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #a5d6a7;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 80%;
+            margin: auto;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            color: #2e7d32;
+        }
+
+        /* GRID */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* IMPORTANCE */
+        .importance {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .importance h2 {
+            color: #2e7d32;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #1b5e20;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌾 AgriSmart</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop Advisory</a>
+        <a href="/disease">Leaf Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Empowering Farmers with Smart Technology</h1>
+    <p>
+        AI-powered solutions for crop advisory, disease detection,
+        weather forecasting, and smart chatbot assistance.
+    </p>
+</div>
+
+<!-- SERVICES -->
+<div class="container">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="card-grid">
+
+        <div class="card" onclick="location.href='/crop'">
+            <h3>🌾 Crop Advisory</h3>
+            <p>Get crop recommendations based on soil and weather.</p>
+        </div>
+
+        <div class="card" onclick="location.href='/disease'">
+            <h3>🍃 Leaf Disease Detection</h3>
+            <p>Upload leaf images and detect plant diseases instantly.</p>
+        </div>
+
+        <div class="card" onclick="location.href='/weather'">
+            <h3>🌦 Weather Forecast</h3>
+            <p>Get real-time weather updates for better planning.</p>
+        </div>
+
+        <div class="card" onclick="location.href='/chatbot'">
+            <h3>🤖 Smart Chatbot</h3>
+            <p>Ask farming-related questions anytime.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- IMPORTANCE -->
+<div class="importance">
+    <h2>🌾 Importance of Farmers</h2>
+    <p>
+        Farmers are the backbone of our nation. They provide food,
+        sustain the economy, and support life. With technology,
+        we can empower farmers to improve productivity and sustainability.
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 AgriSmart | Hackathon Project 🚀
+</div>
+
+</body>
+</html>

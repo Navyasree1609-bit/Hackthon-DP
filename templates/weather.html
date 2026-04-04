@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Information</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef5ef;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 50px;
+            background: #2e7d32;
+            color: white;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #c8e6c9;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* INPUT */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        /* BUTTON */
+        input[type="submit"] {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #1b5e20;
+        }
+
+        /* LOADING & ERROR */
+        .loading, .error {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        /* WEATHER RESULT */
+        .weather-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 6px solid #2e7d32;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .weather-result h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .weather-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .weather-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .weather-item h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .weather-item p {
+            margin-top: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🌾 AgriSmart</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/crop">Crop Advisory</a>
+        <a href="/disease">Leaf Disease</a>
+        <a href="/weather">Weather</a>
+        <a href="/chatbot">Chatbot</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <h1>🌦 Weather Information</h1>
+
+    <form onsubmit="getWeather(event)">
+        <label>Enter City Name:</label>
+        <input type="text" id="location" placeholder="e.g., Hyderabad" required>
+        <input type="submit" value="Get Weather">
+    </form>
+
+    <div id="loading" class="loading" style="display:none;">
+        Loading weather data...
+    </div>
+
+    <div id="error" class="error" style="display:none;"></div>
+
+    <div id="weather-result" class="weather-result">
+        <h2 id="city-name"></h2>
+
+        <div class="weather-info">
+            <div class="weather-item">
+                <h3>Temperature</h3>
+                <p id="temperature"></p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Humidity</h3>
+                <p id="humidity"></p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Condition</h3>
+                <p id="condition"></p>
+            </div>
+
+            <div class="weather-item">
+                <h3>Wind Speed</h3>
+                <p id="wind-speed"></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const API_KEY = '40ccf639bb96e0022b08e1d14bcb32db';
+const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+async function getWeather(event) {
+    event.preventDefault();
+
+    const city = document.getElementById('location').value.trim();
+    if (!city) return;
+
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('error').style.display = 'none';
+    document.getElementById('weather-result').style.display = 'none';
+
+    try {
+        const response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
+
+        if (!response.ok) throw new Error('City not found');
+
+        const data = await response.json();
+
+        document.getElementById('city-name').textContent = data.name + ', ' + data.sys.country;
+        document.getElementById('temperature').textContent = Math.round(data.main.temp) + '°C';
+        document.getElementById('humidity').textContent = data.main.humidity + '%';
+        document.getElementById('condition').textContent = data.weather[0].description;
+        document.getElementById('wind-speed').textContent = data.wind.speed + ' m/s';
+
+        document.getElementById('weather-result').style.display = 'block';
+        document.getElementById('loading').style.display = 'none';
+
+    } catch (error) {
+        document.getElementById('error').textContent = error.message;
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('loading').style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>
